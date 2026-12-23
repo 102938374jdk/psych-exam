@@ -4107,7 +4107,7 @@ function passResult(a){if(!a.bys)return '';return JEX.map(ex=>{const sc={};let a
  return `<p class="ps-1 small">${any===1?`${esc(s)} ${v} 分：${v>=60?'達平均線':v>=50?'未滿 60，要靠其他科拉平均':'偏低，要靠其他科拉平均，也別讓任何一科掛零'}。`:'6 科都寫完才能判定及格。'}<a href="#stats">看及格預估</a></p>`}).join('')}
 
 /* ---------- 維修公告・新版本提示（讀網站根目錄的 status.json） ---------- */
-const BUILD='1460e2f8cd';
+const BUILD='404939a3a5';
 const freshReload=v=>{try{const u=new URL(location.href);u.searchParams.set('v',v||Date.now());location.replace(u.toString())}catch(e){location.reload()}};
 function maintInit(){if(!/^https?:/.test(location.protocol)||BUILD.startsWith('__'))return;
  let st=null,tk=null,timer=null,shown='';
@@ -8223,6 +8223,50 @@ if(SW_NOFB){document.body.classList.add('psx-nofb');['friends','groups','studyro
 delete V.vocab;delete VT.vocab;
 MODINIT.push(()=>{if(SW_NOFB){const s=$('#sync');if(s)s.textContent='本機儲存'}
  if(/^#(vocab|friends|groups|studyroom|fplay|laws?)\b/.test(location.hash)&&!V[location.hash.slice(1)])location.replace('#home')});
+
+/* ==== tools/mods\x_nofb2.js ==== */
+/* x_nofb2 公開站沒有帳號：隱私權政策、服務條款照實寫；問題回報改用 GitHub Issues（或複製內容） */
+const NOFB_ISSUE='https://github.com/102938374jdk/psych-exam/issues/new';
+if(SW_NOFB){
+V.privacy=()=>legalPage('隱私權政策',`
+<p>「心理師・心理研究所 複習網」（下稱本站）由個人開發者（下稱維護者）免費維護。目前沒有帳號、登入或雲端同步功能。</p>
+<h2>一、我們蒐集什麼</h2><p>本站沒有自己的伺服器或資料庫，維護者不會收到你的作答紀錄、筆記或任何個人資料。本站沒有廣告，也沒有使用分析或追蹤工具。</p>
+<h2>二、存在你裝置上的資料</h2><p>作答紀錄、錯題、收藏、筆記、畫線、設定、作答到一半的考卷，都只存在你這台裝置的瀏覽器裡。清除瀏覽器資料、換裝置或換瀏覽器就看不到了，請到「紀錄」頁匯出備份。在公用電腦上使用後，請清除本站資料。</p>
+<h2>三、會連線到的外部服務</h2><ul><li><b>GitHub Pages</b>：網站放在這裡，GitHub 會留有包含 IP 位址的存取紀錄，適用 GitHub 的隱私權政策。</li><li><b>YouTube</b>：只有你自己選擇播放 YouTube 音樂時才會載入，適用 Google 的隱私權政策。</li><li><b>AI 服務</b>：只有你自己使用 AI 按鈕時才會用到。「帶去 ChatGPT／Claude／Gemini」會複製提問並打開該網站；若你在「接上我的 AI」設定了自己的 API 金鑰，提問內容（題目、你寫的答案）會由你的瀏覽器直接傳給該公司，適用該公司的政策。金鑰只存在你的瀏覽器。</li><li><b>原卷連結</b>：點了會前往考選部或各校網站。</li></ul>
+<h2>四、匯入的檔案</h2><p>「匯入題目」選擇的檔案只在你的瀏覽器裡讀取，本站不會上傳。</p>
+<h2>五、問題回報</h2><p>回報是透過 GitHub Issues 送出，<b>內容和你的 GitHub 帳號名稱所有人都看得到</b>，請不要寫個人資料。</p>
+<h2>六、修訂</h2><p>日後若加入帳號或雲端同步，會先更新本頁並在網站上明顯提示。</p>`);
+
+const nofbTerms=V.terms;
+V.terms=function(){const r=nofbTerms.apply(this,arguments);
+ const h=$$('#app h2').find(x=>/帳號與使用規範/.test(x.textContent));
+ if(h){h.textContent='四、使用規範';const u=h.nextElementSibling;if(u)u.innerHTML='<li>不得以程式大量存取或干擾網站運作。</li><li>本站目前沒有帳號功能，作答紀錄只存在你的瀏覽器，請自行匯出備份。</li>'}
+ $$('#app p').forEach(p=>{if(/未成年人使用登入功能前/.test(p.textContent))p.textContent='本站為準備心理師國考與心理相關研究所的成年考生設計。'});
+ return r};
+
+const nofbAbout=V.about;
+V.about=function(){const r=nofbAbout.apply(this,arguments);
+ $$('#app p').forEach(p=>{if(/回報只有維護者看得到/.test(p.textContent))p.innerHTML='錯題回報與功能建議，請使用網站上的<a href="#report">問題回報頁</a>（透過 GitHub Issues，內容公開）。'});
+ return r};
+
+const nofbReport=V.report;
+V.report=function(){const ref=(V.report.ctx||{}).ref||'';const r=nofbReport.apply(this,arguments);
+ const p=$('#app h1+p');if(p)p.textContent='發現題目、答案、解析有錯，或有想要的功能，都可以在這裡寫。會開啟 GitHub 的回報頁（要有 GitHub 帳號），內容是公開的，請不要寫個人資料。';
+ const con=$('#rcon');
+ if(con){const note=con.previousElementSibling,head=note&&note.previousElementSibling;[con,note,head,$('#ragreew')].forEach(e=>{if(e)e.hidden=true;if(e)e.style.display='none'})}
+ const acc=$$('[data-rt]').find(x=>/帳號/.test(x.textContent));if(acc)acc.style.display='none';
+ const b=$('#rsend');if(!b)return r;
+ b.textContent='到 GitHub 送出';b.insertAdjacentHTML('beforebegin','<button id="rcopy">複製內容</button>');
+ const make=()=>{const t=$$('[data-rt]').find(x=>x.classList.contains('on')),m=$('#rmsg').value.trim(),e=$('#rerr');e.textContent='';
+  if(!t){e.textContent='請先選問題類型';return null}
+  if(m.length<5){e.textContent='請多寫一點說明（至少 5 個字）';return null}
+  const rr=$('#rref');
+  return {t:t.textContent+(rr?'：'+rr.querySelector('.tag').textContent:''),b:m+(rr&&ref?'\n\n題號：'+ref+'\n'+rr.querySelector('.small').textContent:'')}};
+ b.onclick=()=>{const o=make();if(o)window.open(NOFB_ISSUE+'?title='+encodeURIComponent(o.t)+'&body='+encodeURIComponent(o.b.slice(0,1500)),'_blank','noopener')};
+ $('#rcopy').onclick=async()=>{const o=make();if(!o)return;
+  try{await navigator.clipboard.writeText(o.t+'\n'+o.b);$('#rerr').textContent='已複製'}catch(e){$('#rerr').textContent='瀏覽器不給複製，請自己選取文字'}};
+ return r};
+}
 
 /* ==== tools/mods\y1_home.js ==== */
 /* y1_ 首頁整理：把「今天要處理的事」（倒數與進度、今天的待辦、補簽、週報、考前一週、考後心情、弱點練習）收進同一張「今天」卡；
